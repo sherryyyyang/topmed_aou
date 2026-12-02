@@ -3,7 +3,7 @@
 #
 #   DATA_ROOT=/path/to/analysis PC_SETTING=<expression PC count> ./scripts/run_pipeline_pc.sh
 #
-# PC_SETTING is an input. The rule that chooses it is not in this repository.
+# PC_SETTING is an input. scripts/pc_swap/select_pc_plateau.py chooses it.
 # DATA_ROOT is the analysis directory that contains data/ and these scripts.
 # Optional: STAGES=derive,prevalence,fig3sv,fig1,fig2,fig3,fig4
 set -euo pipefail

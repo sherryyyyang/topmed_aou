@@ -1,6 +1,6 @@
 # TOPMed / AoU underlier figures
 
-Scripts that build main Figures 1–4. Inputs are not in this repository. Set `DATA_ROOT` to the analysis directory (it holds `data/` and these `scripts/`). Set `PC_SETTING` to the number of expression PCs removed before z-scores. That count is an input; the selection rule is not in this repository.
+Scripts that build main Figures 1–4. Inputs are not in this repository. Set `DATA_ROOT` to the analysis directory (it holds `data/` and these `scripts/`). Set `PC_SETTING` to the number of expression PCs removed before z-scores. `scripts/pc_swap/select_pc_plateau.py` chooses that count from a rare-variant enrichment table with the 95% plateau rule.
 
 An underlier is a gene–subject pair with expression z < −3 AND log2CPM_adj < gene_mean − 1, where gene_mean is the per-gene mean of the same PC-adjusted log2CPM.
 
@@ -44,6 +44,17 @@ export GENE_COUNTS_PARQUET=/path/to/gene-counts.parquet
 export OUT_CSV=$DATA_ROOT/counts/gene_counts.csv
 Rscript scripts/counts/parquet_to_counts.R
 ```
+
+## PC count
+
+`scripts/pc_swap/select_pc_plateau.py` applies the All of Us 95% plateau rule to an enrichment odds-ratio table. For each variant class it takes the median log odds ratio across z < −3, −4, −5, and −6, then the smallest PC count still within 95% of that peak. The selected count is the larger of those per-class minima. A threshold missing from the table is dropped. The sweeps that write the table are `scripts/supplement/sweep_enrichment_sv_full.R` and `scripts/supplement/sweep_enrichment_ptv.R`.
+
+```bash
+export ENRICHMENT_TSV=/path/to/enrichment_or.tsv
+python3 scripts/pc_swap/select_pc_plateau.py
+```
+
+Supplementary Figures 1–9 are drawn by `scripts/supplement/plot_enrichment_npc_sv_vs_ptv.R`, `plot_ptv_consequence_summary.R`, `make_supplementary_s2_s5.R`, `plot_s1_celltype_overlay_s7.R`, `plot_s8_gene_z_vs_celltype.R`, and `plot_s9_participant_characteristics.R`. `compare_peak_vs_gd_or.R` and `build_celltype_signatures.py` are the two supporting steps those figures call. `pack_supplementary_tables.py` writes the workbook. `scripts/pc_swap/build_source_data.R` copies the source-data tables. Supplementary Figure 9 needs `TOPMED_ANCESTRY_TSV`.
 
 ## 1. Counts and genotypes to z and adjusted log2CPM
 

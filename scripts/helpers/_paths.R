@@ -22,7 +22,7 @@ SHEYANG <- Sys.getenv("TOPMED_SHEYANG", unset = "")
 if (!nzchar(SHEYANG)) SHEYANG <- dirname(ROOT)
 
 # --------------------------------------------------------------------------
-# Expression-PC setting. Required. The selection rule is not in this repository.
+# Expression-PC setting. Required. scripts/pc_swap/select_pc_plateau.py chooses it.
 # PC_SETTING 55 keeps the unsuffixed data/underliers directory. Any other count
 # writes data/underliers_pc<N> and pc<N>_work/, so a second count does not
 # overwrite the first.
