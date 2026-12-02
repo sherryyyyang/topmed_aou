@@ -27,3 +27,4 @@ __pycache__/
 *.pyc
 .Rhistory
 .RData
+scripts/aou_submission/workspace.env
